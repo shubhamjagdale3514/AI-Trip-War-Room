@@ -204,3 +204,29 @@ GitHub: [@shubhamjagdale3514](https://github.com/shubhamjagdale3514)
 ---
 
 *AI TripWarRoom – Making Group Travel Planning Smarter and More Collaborative.*
+
+GitHub Development Log
+
+Day 1 – Environment Setup & Spring Boot Backend
+
+Status: Completed ✅
+
+Configured the Java and React development environment.
+
+Installed JDK 21, Maven, PostgreSQL, pgAdmin, Node.js and Git.
+
+Generated the Spring Boot project using Spring Initializr.
+
+Created the initial backend package structure.
+
+Configured application properties.
+
+Set up PostgreSQL connectivity.
+
+Created and tested a sample REST API.
+
+Uploaded the Spring Boot backend source code to GitHub.
+
+Initial Commit: Initial Spring Boot backend upload
+
+Repository: https://github.com/shubhamjagdale3514/AI-Trip-War-Room
