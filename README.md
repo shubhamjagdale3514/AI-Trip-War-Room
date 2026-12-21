@@ -227,6 +227,32 @@ Created and tested a sample REST API.
 
 Uploaded the Spring Boot backend source code to GitHub.
 
+
+Day 2 – User Management & Role-Based Structure ✅
+
+Created the User entity to manage user information.
+
+Implemented the Role enum with four roles: VIEWER, PLANNER, LEADER and ADMIN.
+
+Created UserRepository using Spring Data JPA.
+
+Implemented email-based user lookup functionality.
+
+Added email existence checking to prevent duplicate user registrations.
+
+Prepared the backend structure for future user registration and authentication features.
+
+Deliverable: Established the initial user management module and role-based structure for the AI TripWarRoom authentication system.
+
+GitHub Repository
+
+AI-Trip-War-Room
+
+Author
+
+Shubham Jagdale
+
+GitHub: @shubhamjagdale3514
 Initial Commit: Initial Spring Boot backend upload
 
 Repository: https://github.com/shubhamjagdale3514/AI-Trip-War-Room
