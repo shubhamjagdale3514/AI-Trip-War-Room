@@ -228,6 +228,8 @@ Created and tested a sample REST API.
 Uploaded the Spring Boot backend source code to GitHub.
 
 
+
+
 Day 2 – User Management & Role-Based Structure ✅
 
 Created the User entity to manage user information.
@@ -256,3 +258,21 @@ GitHub: @shubhamjagdale3514
 Initial Commit: Initial Spring Boot backend upload
 
 Repository: https://github.com/shubhamjagdale3514/AI-Trip-War-Room
+
+
+
+
+### Day 3 – User Registration & Login Implementation
+
+- Developed user registration functionality using Spring Boot.
+- Created registration and login DTO classes to handle user input.
+- Implemented authentication business logic in AuthService.
+- Created REST API endpoints for user registration and login.
+- Integrated BCrypt password encoding to securely store user passwords.
+- Added email duplication checking during registration.
+- Implemented login credential verification using the stored encrypted password.
+- Tested registration and login endpoints using Postman.
+
+**Deliverable:** Initial user authentication module with registration, login and encrypted password storage.
+
+**Status:** Completed after successful implementation and testing.
