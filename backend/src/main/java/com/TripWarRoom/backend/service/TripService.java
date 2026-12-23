@@ -1,16 +1,12 @@
+
 package com.TripWarRoom.backend.service;
 
-import com.TripWarRoom.backend.dto.TripRequest;
 import com.TripWarRoom.backend.dto.TripResponse;
 import com.TripWarRoom.backend.entity.Trip;
 import com.TripWarRoom.backend.repository.TripRepository;
 
 import org.springframework.stereotype.Service;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
-
-import reactor.core.publisher.Mono;
-import reactor.core.scheduler.Schedulers;
+import com.TripWarRoom.backend.dto.TripRequest;
 
 import java.util.List;
 
@@ -23,71 +19,113 @@ public class TripService {
         this.tripRepository = tripRepository;
     }
 
-    // Create Trip
-    public Mono<TripResponse> createTrip(TripRequest request) {
+    // Create a new trip
+    public TripResponse createTrip(TripRequest request) {
 
-        return Mono.fromCallable(() -> {
+        validateTrip(request);
 
-            if (request.endDate().isBefore(request.startDate())) {
-                throw new IllegalArgumentException(
-                        "End date cannot be before start date"
-                );
-            }
+        Trip trip = new Trip();
+        updateTripDetails(trip, request);
 
-            Trip trip = new Trip(
-                    request.name(),
-                    request.destination(),
-                    request.startDate(),
-                    request.endDate()
-            );
+        Trip savedTrip = tripRepository.save(trip);
 
-            Trip savedTrip = tripRepository.save(trip);
-
-            return convertToResponse(savedTrip);
-
-        }).subscribeOn(Schedulers.boundedElastic());
+        return convertToResponse(savedTrip);
     }
 
-    // Get All Trips
-    public Mono<List<TripResponse>> getAllTrips() {
+    // Get all trips
+    public List<TripResponse> getAllTrips() {
 
-        return Mono.fromCallable(() ->
-
-                tripRepository.findAll()
-                        .stream()
-                        .map(this::convertToResponse)
-                        .toList()
-
-        ).subscribeOn(Schedulers.boundedElastic());
+        return tripRepository.findAll()
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
     }
 
-    // Get Trip By ID
-    public Mono<TripResponse> getTripById(Long id) {
+    // Get trip using ID
+    public TripResponse getTripById(Long id) {
 
-        return Mono.fromCallable(() -> {
+        Trip trip = findTrip(id);
 
-            Trip trip = tripRepository.findById(id)
-                    .orElseThrow(() ->
-                            new ResponseStatusException(
-                                    HttpStatus.NOT_FOUND,
-                                    "Trip not found"
-                            )
-                    );
-
-            return convertToResponse(trip);
-
-        }).subscribeOn(Schedulers.boundedElastic());
+        return convertToResponse(trip);
     }
 
-    // Convert Entity to DTO
+    // Update an existing trip
+    public TripResponse updateTrip(Long id, TripRequest request) {
+
+        validateTrip(request);
+
+        Trip trip = findTrip(id);
+        updateTripDetails(trip, request);
+
+        Trip updatedTrip = tripRepository.save(trip);
+
+        return convertToResponse(updatedTrip);
+    }
+
+    // Delete a trip
+    public String deleteTrip(Long id) {
+
+        Trip trip = findTrip(id);
+
+        tripRepository.delete(trip);
+
+        return "Trip deleted successfully";
+    }
+
+    private Trip findTrip(Long id) {
+
+        return tripRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Trip not found with ID: " + id));
+    }
+
+    private void updateTripDetails(Trip trip, TripRequest request) {
+
+        trip.setTitle(request.getTitle());
+        trip.setDestination(request.getDestination());
+        trip.setStartDate(request.getStartDate());
+        trip.setEndDate(request.getEndDate());
+        trip.setBudget(request.getBudget());
+        trip.setDescription(request.getDescription());
+    }
+
     private TripResponse convertToResponse(Trip trip) {
 
         return new TripResponse(
                 trip.getId(),
-                trip.getName(),
+                trip.getTitle(),
                 trip.getDestination(),
                 trip.getStartDate(),
-                trip.getEndDate()
+                trip.getEndDate(),
+                trip.getBudget(),
+                trip.getDescription()
         );
+    }
+
+    private void validateTrip(TripRequest request) {
+
+        if (request.getTitle() == null || request.getTitle().isBlank()) {
+            throw new IllegalArgumentException("Trip title is required");
+        }
+
+        if (request.getDestination() == null ||
+                request.getDestination().isBlank()) {
+            throw new IllegalArgumentException("Destination is required");
+        }
+
+        if (request.getStartDate() == null ||
+                request.getEndDate() == null) {
+            throw new IllegalArgumentException("Travel dates are required");
+        }
+
+        if (request.getEndDate().isBefore(request.getStartDate())) {
+            throw new IllegalArgumentException(
+                    "End date cannot be before start date");
+        }
+
+        if (request.getBudget() == null || request.getBudget() <= 0) {
+            throw new IllegalArgumentException(
+                    "Budget must be greater than zero");
+        }
     }
 }
