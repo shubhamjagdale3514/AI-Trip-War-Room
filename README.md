@@ -276,3 +276,44 @@ Repository: https://github.com/shubhamjagdale3514/AI-Trip-War-Room
 **Deliverable:** Initial user authentication module with registration, login and encrypted password storage.
 
 **Status:** Completed after successful implementation and testing.
+
+
+
+# AI TripWarRoom – Day 4
+
+## Trip Management API Development
+
+### Objective
+Develop REST API functionality to manage trips in the AI TripWarRoom Spring Boot application.
+
+### Work Completed
+- Updated the Trip entity to store trip information.
+- Created TripRequest and TripResponse DTO classes.
+- Implemented TripRepository using Spring Data JPA.
+- Developed TripService for trip management operations.
+- Created REST API endpoints for creating, viewing, updating and deleting trips.
+- Added validation for trip title, destination, travel dates and budget.
+- Connected trip operations with PostgreSQL.
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | /api/trips | Create trip |
+| GET | /api/trips | Get all trips |
+| GET | /api/trips/{id} | Get trip by ID |
+| PUT | /api/trips/{id} | Update trip |
+| DELETE | /api/trips/{id} | Delete trip |
+
+### Technologies
+Java 21, Spring Boot, Spring Data JPA, PostgreSQL, Maven and Postman.
+
+### Deliverable
+Trip management CRUD APIs for the AI TripWarRoom backend.
+
+### GitHub Repository
+https://github.com/shubhamjagdale3514/AI-Trip-War-Room
+
+**Development Day:** 4
+
+**Author:** Shubham Jagdale
